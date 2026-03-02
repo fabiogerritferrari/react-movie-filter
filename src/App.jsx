@@ -13,12 +13,19 @@ function App() {
   const [film, setFilm] = useState(arrayFilm);
 
   const [filteredFilm, setFilteredFilm] = useState(film);
-  const [filter, setfilter] = useState('');
+
+  const [genreFilter, setGenreFilter] = useState('');
+  const [titleFilter, setTitleFilter] = useState('')
 
   useEffect(() => {
-    const filterGenre = film.filter((singleFilm) => singleFilm.genre.includes(filter))
+    const filterGenre = film.filter((singleFilm) => singleFilm.genre.includes(genreFilter))
     setFilteredFilm(filterGenre)
-  }, [filter]);
+  }, [genreFilter]);
+
+  useEffect(() => {
+    setFilteredFilm(film.filter((singleFilm) => singleFilm.title.toLowerCase().includes(titleFilter.toLowerCase())))
+  }, [titleFilter])
+
 
   return (
     <>
@@ -26,7 +33,11 @@ function App() {
         <h1 className='text-center my-5'>Film</h1>
       </header>
       <main className='container'>
-        <select className="form-select" onChange={(e) => setfilter(e.target.value)} >
+        <div className="input-group input-group mb-3">
+          <span className="input-group-text">Filtra per titolo</span>
+          <input type="text" className="form-control" onChange={(e) => setTitleFilter(e.target.value)} />
+        </div>
+        <select className="form-select" onChange={(e) => setGenreFilter(e.target.value)} >
           <option value={''}>Selezione il genere</option>
           {film.map((singleFilm, index) => {
             return (
