@@ -11,6 +11,10 @@ const arrayFilm = [
 
 function App() {
   const [film, setFilm] = useState(arrayFilm);
+  const [formData, setFormData] = useState({
+    title: '',
+    genre: ''
+  })
 
   const [filteredFilm, setFilteredFilm] = useState(film);
 
@@ -26,6 +30,23 @@ function App() {
     setFilteredFilm(film.filter((singleFilm) => singleFilm.title.toLowerCase().includes(titleFilter.toLowerCase())))
   }, [titleFilter])
 
+  const handleFormData = (e) => {
+
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  }
+
+  const addFilm = (e) => {
+    e.preventDefault();
+    setFilm([...film, formData])
+    setFilteredFilm([...filteredFilm, formData])
+    setFormData({
+      title: '',
+      genre: ''
+    })
+  }
 
   return (
     <>
@@ -54,6 +75,28 @@ function App() {
             )
           })}
         </ul>
+        <h2 className='mt-5'>Aggiungi un nuovo film</h2>
+        <form onSubmit={addFilm} className='mt-3'>
+          <div className="input-group input-group mb-3">
+            <span className="input-group-text">Titolo</span>
+            <input type="text" className="form-control"
+              name='title'
+              value={formData.title}
+              onChange={handleFormData} />
+          </div>
+          <select className="form-select mb-3"
+            name='genre'
+            value={formData.genre}
+            onChange={handleFormData} >
+            <option value={''}>Selezione il genere</option>
+            {film.map((singleFilm, index) => {
+              return (
+                <option key={index} value={singleFilm.genre}>{singleFilm.genre}</option>
+              )
+            })}
+          </select>
+          <button type='submit' className='btn btn-primary' > Aggiungi film</button>
+        </form>
       </main>
     </>
   )
